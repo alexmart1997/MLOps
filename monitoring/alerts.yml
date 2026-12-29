@@ -1,0 +1,19 @@
+groups:
+  - name: churn_quality
+    rules:
+      - alert: ChurnF1Low
+        expr: churn_f1{job="churn",sample="current"} < 0.60
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "F1 модели оттока ниже 0.60"
+          description: "Проверьте полноту разметки, долю оттока и PSI признаков в отчёте Evidently."
+      - alert: ChurnRecallLow
+        expr: churn_recall{job="churn",sample="current"} < 0.75
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Recall модели оттока ниже 0.75"
+          description: "Сверьте прогнозы с фактом и проверьте основание для переобучения по ДЗ №3."

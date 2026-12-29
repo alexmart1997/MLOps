@@ -1,0 +1,54 @@
+rule_files:
+  - alerts.yml
+
+evaluation_interval: 5s
+
+tests:
+  - name: F1 ниже порога, выдержка 30 секунд и восстановление
+    interval: 5s
+    input_series:
+      - series: 'churn_f1{job="churn",sample="current"}'
+        values: '0.43+0x6 0.60'
+      - series: 'churn_f1{job="churn",sample="age_only"}'
+        values: '0.58+0x7'
+      - series: 'churn_recall{job="churn",sample="current"}'
+        values: '0.85+0x7'
+    alert_rule_test:
+      - eval_time: 25s
+        alertname: ChurnF1Low
+        exp_alerts: []
+      - eval_time: 30s
+        alertname: ChurnF1Low
+        exp_alerts:
+          - exp_labels: {job: churn, sample: current, severity: warning}
+            exp_annotations:
+              summary: "F1 модели оттока ниже 0.60"
+              description: "Проверьте полноту разметки, долю оттока и PSI признаков в отчёте Evidently."
+      - eval_time: 30s
+        alertname: ChurnRecallLow
+        exp_alerts: []
+      - eval_time: 35s
+        alertname: ChurnF1Low
+        exp_alerts: []
+
+  - name: Независимая проверка recall из ДЗ №3
+    interval: 5s
+    input_series:
+      - series: 'churn_recall{job="churn",sample="current"}'
+        values: '0.74+0x6 0.75'
+      - series: 'churn_f1{job="churn",sample="current"}'
+        values: '0.64+0x7'
+    alert_rule_test:
+      - eval_time: 30s
+        alertname: ChurnRecallLow
+        exp_alerts:
+          - exp_labels: {job: churn, sample: current, severity: warning}
+            exp_annotations:
+              summary: "Recall модели оттока ниже 0.75"
+              description: "Сверьте прогнозы с фактом и проверьте основание для переобучения по ДЗ №3."
+      - eval_time: 30s
+        alertname: ChurnF1Low
+        exp_alerts: []
+      - eval_time: 35s
+        alertname: ChurnRecallLow
+        exp_alerts: []

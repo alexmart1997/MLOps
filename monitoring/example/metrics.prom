@@ -1,0 +1,35 @@
+# HELP churn_f1 Churn model f1 per sample
+# TYPE churn_f1 gauge
+churn_f1{sample="reference"} 0.6501857010213556
+churn_f1{sample="control"} 0.6379130434782608
+churn_f1{sample="age_only"} 0.5853420513320972
+churn_f1{sample="prior_only"} 0.49918196691510636
+churn_f1{sample="current"} 0.4264264264264264
+# HELP churn_recall Churn model recall per sample
+# TYPE churn_recall gauge
+churn_recall{sample="reference"} 0.8021191294387171
+churn_recall{sample="control"} 0.7878006872852233
+churn_recall{sample="age_only"} 0.8588201603665521
+churn_recall{sample="prior_only"} 0.786368843069874
+churn_recall{sample="current"} 0.8539518900343642
+# HELP churn_precision Churn model precision per sample
+# TYPE churn_precision gauge
+churn_precision{sample="reference"} 0.5466432474629196
+churn_precision{sample="control"} 0.5359438924605494
+churn_precision{sample="age_only"} 0.44396743153219836
+churn_precision{sample="prior_only"} 0.3656458055925433
+churn_precision{sample="current"} 0.28416237850200116
+# HELP churn_selection_rate Churn model selection_rate per sample
+# TYPE churn_selection_rate gauge
+churn_selection_rate{sample="reference"} 0.3104890019996364
+churn_selection_rate{sample="control"} 0.3110155113911779
+churn_selection_rate{sample="age_only"} 0.40929471643238
+churn_selection_rate{sample="prior_only"} 0.2544382707683968
+churn_selection_rate{sample="current"} 0.3555359804851606
+# HELP churn_churn_rate Churn model churn_rate per sample
+# TYPE churn_churn_rate gauge
+churn_churn_rate{sample="reference"} 0.21159789129249226
+churn_churn_rate{sample="control"} 0.21158507028599127
+churn_churn_rate{sample="age_only"} 0.21158507028599127
+churn_churn_rate{sample="prior_only"} 0.11830871391787505
+churn_churn_rate{sample="current"} 0.11830871391787505

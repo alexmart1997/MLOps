@@ -1,0 +1,259 @@
+{
+  "n_train": 132027,
+  "seed": 42,
+  "metrics": {
+    "reference": {
+      "n": 16503,
+      "positives": 3492,
+      "churn_rate": 0.21159789129249226,
+      "selection_rate": 0.3104890019996364,
+      "precision": 0.5466432474629196,
+      "recall": 0.8021191294387171,
+      "fpr": 0.1785412343401737,
+      "f1": 0.6501857010213556
+    },
+    "control": {
+      "n": 16504,
+      "positives": 3492,
+      "churn_rate": 0.21158507028599127,
+      "selection_rate": 0.3110155113911779,
+      "precision": 0.5359438924605494,
+      "recall": 0.7878006872852233,
+      "fpr": 0.18306178911773746,
+      "f1": 0.6379130434782608
+    },
+    "age_only": {
+      "n": 16504,
+      "positives": 3492,
+      "churn_rate": 0.21158507028599127,
+      "selection_rate": 0.40929471643238,
+      "precision": 0.44396743153219836,
+      "recall": 0.8588201603665521,
+      "fpr": 0.28865662465416536,
+      "f1": 0.5853420513320972
+    },
+    "prior_only": {
+      "n": 14758,
+      "positives": 1746,
+      "churn_rate": 0.11830871391787505,
+      "selection_rate": 0.2544382707683968,
+      "precision": 0.3656458055925433,
+      "recall": 0.786368843069874,
+      "fpr": 0.18306178911773746,
+      "f1": 0.49918196691510636
+    },
+    "current": {
+      "n": 14758,
+      "positives": 1746,
+      "churn_rate": 0.11830871391787505,
+      "selection_rate": 0.3555359804851606,
+      "precision": 0.28416237850200116,
+      "recall": 0.8539518900343642,
+      "fpr": 0.28865662465416536,
+      "f1": 0.4264264264264264
+    }
+  },
+  "fairness": {
+    "reference": {
+      "groups": {
+        "Female": {
+          "n": 7174,
+          "positives": 1993,
+          "churn_rate": 0.27780875383328685,
+          "selection_rate": 0.41329802063005294,
+          "precision": 0.5686340640809443,
+          "recall": 0.845960863020572,
+          "fpr": 0.24686353985717044,
+          "f1": 0.6801129487696652
+        },
+        "Male": {
+          "n": 9329,
+          "positives": 1499,
+          "churn_rate": 0.1606817450959374,
+          "selection_rate": 0.2314288776932147,
+          "precision": 0.5164427975914775,
+          "recall": 0.7438292194796531,
+          "fpr": 0.13333333333333333,
+          "f1": 0.6096227446692182
+        }
+      },
+      "absolute_gaps": {
+        "selection_rate": 0.18186914293683823,
+        "recall": 0.10213164354091897,
+        "fpr": 0.11353020652383711
+      }
+    },
+    "control": {
+      "groups": {
+        "Female": {
+          "n": 7167,
+          "positives": 1971,
+          "churn_rate": 0.2750104646295521,
+          "selection_rate": 0.40979489326077856,
+          "precision": 0.5635001702417433,
+          "recall": 0.8396752917300863,
+          "fpr": 0.24672825250192457,
+          "f1": 0.6744091279543603
+        },
+        "Male": {
+          "n": 9337,
+          "positives": 1521,
+          "churn_rate": 0.16290028917211097,
+          "selection_rate": 0.23519331691121345,
+          "precision": 0.4990892531876138,
+          "recall": 0.7205785667324129,
+          "fpr": 0.14073694984646878,
+          "f1": 0.5897228948076406
+        }
+      },
+      "absolute_gaps": {
+        "selection_rate": 0.1746015763495651,
+        "recall": 0.11909672499767332,
+        "fpr": 0.10599130265545578
+      }
+    },
+    "current": {
+      "groups": {
+        "Female": {
+          "n": 6183,
+          "positives": 987,
+          "churn_rate": 0.1596312469674915,
+          "selection_rate": 0.4522076661814653,
+          "precision": 0.3158082975679542,
+          "recall": 0.894630192502533,
+          "fpr": 0.36816782140107773,
+          "f1": 0.4668252709489823
+        },
+        "Male": {
+          "n": 8575,
+          "positives": 759,
+          "churn_rate": 0.0885131195335277,
+          "selection_rate": 0.28583090379008746,
+          "precision": 0.24806201550387597,
+          "recall": 0.8010540184453228,
+          "fpr": 0.23579836233367452,
+          "f1": 0.37881619937694705
+        }
+      },
+      "absolute_gaps": {
+        "selection_rate": 0.16637676239137783,
+        "recall": 0.09357617405721019,
+        "fpr": 0.13236945906740322
+      }
+    }
+  },
+  "drift": {
+    "control": {
+      "CreditScore": {
+        "method": "psi",
+        "threshold": 0.25,
+        "value": 0.0012376232865460696,
+        "detected": false
+      },
+      "Age": {
+        "method": "psi",
+        "threshold": 0.25,
+        "value": 0.0023024055114611516,
+        "detected": false
+      },
+      "Balance": {
+        "method": "psi",
+        "threshold": 0.25,
+        "value": 0.003043368158183051,
+        "detected": false
+      },
+      "Geography": {
+        "method": "psi",
+        "threshold": 0.25,
+        "value": 0.00012631418694144934,
+        "detected": false
+      },
+      "Gender": {
+        "method": "psi",
+        "threshold": 0.25,
+        "value": 8.259066065315652e-07,
+        "detected": false
+      },
+      "NumOfProducts": {
+        "method": "psi",
+        "threshold": 0.25,
+        "value": 5.69001081186196e-05,
+        "detected": false
+      },
+      "IsActiveMember": {
+        "method": "psi",
+        "threshold": 0.25,
+        "value": 2.4087893224517234e-05,
+        "detected": false
+      },
+      "Exited": {
+        "method": "z",
+        "threshold": 0.01,
+        "value": 0.9977248508057499,
+        "detected": false
+      },
+      "churn_pred": {
+        "method": "psi",
+        "threshold": 0.25,
+        "value": 1.2942634255472464e-06,
+        "detected": false
+      }
+    },
+    "current": {
+      "CreditScore": {
+        "method": "psi",
+        "threshold": 0.25,
+        "value": 0.0017504121641819296,
+        "detected": false
+      },
+      "Age": {
+        "method": "psi",
+        "threshold": 0.25,
+        "value": 0.41843877324045886,
+        "detected": true
+      },
+      "Balance": {
+        "method": "psi",
+        "threshold": 0.25,
+        "value": 0.0028201337353902537,
+        "detected": false
+      },
+      "Geography": {
+        "method": "psi",
+        "threshold": 0.25,
+        "value": 0.0017926630099854642,
+        "detected": false
+      },
+      "Gender": {
+        "method": "psi",
+        "threshold": 0.25,
+        "value": 0.0010140078426036797,
+        "detected": false
+      },
+      "NumOfProducts": {
+        "method": "psi",
+        "threshold": 0.25,
+        "value": 0.008342338189197995,
+        "detected": false
+      },
+      "IsActiveMember": {
+        "method": "psi",
+        "threshold": 0.25,
+        "value": 0.0031074412741559396,
+        "detected": false
+      },
+      "Exited": {
+        "method": "z",
+        "threshold": 0.01,
+        "value": 0.0,
+        "detected": true
+      },
+      "churn_pred": {
+        "method": "psi",
+        "threshold": 0.25,
+        "value": 0.009146411872719341,
+        "detected": false
+      }
+    }
+  }
+}

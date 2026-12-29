@@ -33,6 +33,14 @@ types-pyyaml = "^6.0"
 pandas-stubs = "^2.2"
 pre-commit = "^3.8"
 
+[tool.poetry.group.monitoring]
+optional = true
+
+[tool.poetry.group.monitoring.dependencies]
+evidently = "0.7.23"
+matplotlib = "^3.8"
+prometheus-client = "^0.26.0"
+
 [tool.poetry.group.eda]
 optional = true
 

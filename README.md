@@ -7,6 +7,13 @@
 Исследование (EDA, сравнение моделей, SHAP) — в [`notebooks/Case_1.ipynb`](notebooks/Case_1.ipynb).
 Production-код — в пакете [`src/churn`](src/churn).
 
+## Домашние задания
+
+- ДЗ №2 — [карточка модели](model_card.md) и [процесс прогнозирования оттока](Model_BPMN.md).
+- ДЗ №3 — [условия и этапы переобучения](Model_retrain_BPMN.md).
+- **ДЗ №4 — [мониторинг оттока](monitoring/README.md)**. Эксперимент с дрейфом возраста и
+  доли классов, проверка качества по полу, отчёты Evidently и алерты Prometheus.
+
 ## Структура
 
 ```
@@ -18,7 +25,9 @@ Production-код — в пакете [`src/churn`](src/churn).
 │   ├── pipeline.py         # sklearn-пайплайны: logreg / decision_tree / random_forest / catboost
 │   ├── train.py            # отбор моделей (GridSearchCV) и обучение финальной (Optuna)
 │   ├── predict.py          # инференс сохранённой модели
+│   ├── monitoring.py       # эксперимент с дрейфом и экспорт метрик
 │   └── cli.py              # точка входа `churn`
+├── monitoring/             # ДЗ №4, результаты и правила Prometheus
 ├── tests/                  # pytest на синтетических данных (данные не нужны)
 ├── notebooks/              # EDA, коммитится без выводов (nbstripout)
 ├── data/ models/ reports/  # содержимое не попадает в git

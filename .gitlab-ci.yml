@@ -14,7 +14,7 @@ stages: [lint, test]
 
 before_script:
   - pip install "poetry>=2.0,<3.0"
-  - poetry install --no-interaction
+  - poetry install --with monitoring --no-interaction
 
 lint:
   stage: lint
