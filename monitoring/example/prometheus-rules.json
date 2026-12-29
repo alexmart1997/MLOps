@@ -1,0 +1,72 @@
+{
+    "status": "success",
+    "data": {
+        "groups": [
+            {
+                "name": "churn_quality",
+                "file": "monitoring/alerts.yml",
+                "rules": [
+                    {
+                        "state": "firing",
+                        "name": "ChurnF1Low",
+                        "query": "churn_f1{job=\"churn\",sample=\"current\"} < 0.6",
+                        "duration": 30,
+                        "keepFiringFor": 0,
+                        "labels": {
+                            "severity": "warning"
+                        },
+                        "annotations": {
+                            "description": "Проверьте полноту разметки, долю оттока и PSI признаков в отчёте Evidently.",
+                            "summary": "F1 модели оттока ниже 0.60"
+                        },
+                        "alerts": [
+                            {
+                                "labels": {
+                                    "alertname": "ChurnF1Low",
+                                    "instance": "127.0.0.1:8000",
+                                    "job": "churn",
+                                    "sample": "current",
+                                    "severity": "warning"
+                                },
+                                "annotations": {
+                                    "description": "Проверьте полноту разметки, долю оттока и PSI признаков в отчёте Evidently.",
+                                    "summary": "F1 модели оттока ниже 0.60"
+                                },
+                                "state": "firing",
+                                "activeAt": "2026-12-29T08:39:10.161598935Z",
+                                "value": "4.264264264264264e-01"
+                            }
+                        ],
+                        "health": "ok",
+                        "evaluationTime": 0.000750875,
+                        "lastEvaluation": "2026-12-29T11:39:40.163718+03:00",
+                        "type": "alerting"
+                    },
+                    {
+                        "state": "inactive",
+                        "name": "ChurnRecallLow",
+                        "query": "churn_recall{job=\"churn\",sample=\"current\"} < 0.75",
+                        "duration": 30,
+                        "keepFiringFor": 0,
+                        "labels": {
+                            "severity": "warning"
+                        },
+                        "annotations": {
+                            "description": "Сверьте прогнозы с фактом и проверьте основание для переобучения по ДЗ №3.",
+                            "summary": "Recall модели оттока ниже 0.75"
+                        },
+                        "alerts": [],
+                        "health": "ok",
+                        "evaluationTime": 9.2833e-05,
+                        "lastEvaluation": "2026-12-29T11:39:40.164514+03:00",
+                        "type": "alerting"
+                    }
+                ],
+                "interval": 5,
+                "limit": 0,
+                "evaluationTime": 0.000928708,
+                "lastEvaluation": "2026-12-29T11:39:40.163681+03:00"
+            }
+        ]
+    }
+}
